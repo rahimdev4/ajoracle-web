@@ -1,4 +1,5 @@
 import type { ContactSubmission } from "@/lib/contact/types";
+import type { DeletionRequest } from "@/lib/account-deletion/types";
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 
@@ -44,6 +45,46 @@ export async function deliverContactMessage(
           `Email: ${submission.email}`,
           "",
           submission.message,
+        ].join("\n"),
+      }),
+      cache: "no-store",
+    });
+
+    return response.ok
+      ? { accepted: true }
+      : { accepted: false, reason: "provider" };
+  } catch {
+    return { accepted: false, reason: "provider" };
+  }
+}
+
+export async function deliverDeletionRequest(
+  request: DeletionRequest,
+): Promise<DeliveryResult> {
+  const configuration = getDeliveryConfiguration();
+
+  if (!configuration) {
+    return { accepted: false, reason: "configuration" };
+  }
+
+  try {
+    const response = await fetch(RESEND_ENDPOINT, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${configuration.apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: configuration.from,
+        to: [configuration.to],
+        reply_to: request.email,
+        subject: "AJOracle account deletion request",
+        text: [
+          "An account deletion request was submitted through ajoracle.com.",
+          "Identity must be securely verified before processing.",
+          "",
+          `Name: ${request.name}`,
+          `Account email: ${request.email}`,
         ].join("\n"),
       }),
       cache: "no-store",

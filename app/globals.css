@@ -99,6 +99,33 @@ textarea {
   font: inherit;
 }
 
+.legal-content a {
+  color: var(--color-gold-highlight);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-gold-highlight) 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.legal-content a:hover,
+.legal-content a:focus-visible {
+  color: var(--color-text);
+}
+
+.legal-content ul,
+.legal-content ol {
+  display: grid;
+  gap: 0.65rem;
+  padding-left: 1.35rem;
+}
+
+.legal-content ul {
+  list-style: disc;
+}
+
+.legal-content ol {
+  list-style: decimal;
+}
+
 img,
 picture,
 svg,

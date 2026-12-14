@@ -52,6 +52,17 @@ export function Footer() {
               align="end-on-desktop"
             />
           </div>
+
+          <div className="flex flex-col gap-4 border-t border-divider/40 py-6 text-xs text-copy-muted sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} AJOracle</p>
+            <nav aria-label="Legal navigation">
+              <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                <li><Link href="/privacy" className="hover:text-copy">Privacy</Link></li>
+                <li><Link href="/terms" className="hover:text-copy">Terms</Link></li>
+                <li><Link href="/account-deletion" className="hover:text-copy">Account deletion</Link></li>
+              </ul>
+            </nav>
+          </div>
         </div>
       </Container>
     </footer>
