@@ -7,6 +7,6 @@ export type DeletionRequestState = Readonly<{
 }>;
 
 export type DeletionRequest = Readonly<{
-  name: string;
+  name?: string;
   email: string;
 }>;

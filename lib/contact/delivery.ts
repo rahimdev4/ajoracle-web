@@ -83,7 +83,7 @@ export async function deliverDeletionRequest(
           "An account deletion request was submitted through ajoracle.com.",
           "Identity must be securely verified before processing.",
           "",
-          `Name: ${request.name}`,
+          `Name: ${request.name ?? "Not provided"}`,
           `Account email: ${request.email}`,
         ].join("\n"),
       }),

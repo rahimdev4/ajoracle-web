@@ -66,16 +66,14 @@ export function DeletionRequestForm() {
         </div>
         <div>
           <label className="contact-form-label" htmlFor="deletion-name">
-            Account name <span aria-hidden="true" className="text-accent-highlight">*</span>
+            Account name <span className="text-copy-muted">(optional)</span>
           </label>
           <input
             className="contact-form-control"
             id="deletion-name"
             name="name"
             autoComplete="name"
-            minLength={2}
             maxLength={100}
-            required
             aria-invalid={Boolean(state.fieldErrors?.name)}
             aria-describedby={state.fieldErrors?.name ? "deletion-name-error" : undefined}
           />

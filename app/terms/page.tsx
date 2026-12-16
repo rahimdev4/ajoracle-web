@@ -28,9 +28,26 @@ export default function TermsPage() {
         <p>
           AJOracle provides music, video, Scripture-based teachings, editorial
           content, personal-library tools, and related features. Some content
-          is free and some requires an active Premium entitlement. Features and
-          catalog availability may change, and a particular item is not
-          guaranteed to remain available indefinitely.
+          is free and some requires an active Premium entitlement. Eligible
+          free access may be supported by advertising when advertising is
+          enabled. Features and catalog availability may change, and a
+          particular item is not guaranteed to remain available indefinitely.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Advertising">
+        <p>
+          Eligible free access may display advertisements supplied by Google
+          AdMob or other advertising providers identified in the{" "}
+          <a href="/privacy">Privacy Policy</a>. Advertising is not yet active
+          in the current AJOracle app build. If enabled, the number, format,
+          placement, and availability of ads may change, subject to applicable
+          law and platform rules.
+        </p>
+        <p>
+          These terms do not promise that Premium is ad-free. Any ad-free
+          benefit will apply only if it is implemented, verified, and
+          expressly described in the app or applicable store purchase screen.
         </p>
       </LegalSection>
 
@@ -104,11 +121,16 @@ export default function TermsPage() {
         <p>
           AJOracle uses third-party platforms for authentication, billing,
           media, hosting, and external links. Their terms may apply to your use
-          of those services. For the iOS app, Apple’s Standard Licensed
-          Application End User License Agreement applies unless App Store
-          Connect identifies a valid custom EULA; these AJOracle terms
-          supplement that agreement. Mandatory Apple, Google, and consumer-law
-          terms prevail where they cannot lawfully be changed by this document.
+          of those services. If advertising is enabled, third-party ads and
+          their linked websites, apps, products, or services are controlled by
+          the applicable advertiser or destination and have their own terms
+          and privacy practices. AJOracle does not control or endorse those
+          external destinations merely by displaying an ad. For the iOS app,
+          Apple’s Standard Licensed Application End User License Agreement
+          applies unless App Store Connect identifies a valid custom EULA;
+          these AJOracle terms supplement that agreement. Mandatory Apple,
+          Google, and consumer-law terms prevail where they cannot lawfully be
+          changed by this document.
         </p>
       </LegalSection>
 

@@ -25,8 +25,8 @@ export function validateDeletionRequest(formData: FormData): ValidationResult {
   const honeypot = readText(formData, "website").trim();
   const fieldErrors: Partial<Record<DeletionRequestField, string>> = {};
 
-  if (name.length < 2 || name.length > 100) {
-    fieldErrors.name = "Enter the name associated with your account.";
+  if (name.length > 100) {
+    fieldErrors.name = "Account name must be 100 characters or fewer.";
   }
   if (!email || email.length > 254 || !EMAIL_PATTERN.test(email)) {
     fieldErrors.email = "Enter a valid account email address.";
@@ -38,5 +38,9 @@ export function validateDeletionRequest(formData: FormData): ValidationResult {
   if (Object.keys(fieldErrors).length > 0) {
     return { success: false, fieldErrors, honeypot };
   }
-  return { success: true, data: { name, email }, honeypot };
+  return {
+    success: true,
+    data: { name: name || undefined, email },
+    honeypot,
+  };
 }

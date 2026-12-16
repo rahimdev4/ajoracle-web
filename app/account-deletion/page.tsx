@@ -23,8 +23,9 @@ export default function AccountDeletionPage() {
           <li>Select Delete account.</li>
           <li>Review the consequences and confirm the deletion.</li>
           <li>
-            If you used Sign in with Apple, complete Apple confirmation when
-            prompted so AJOracle can address the related authorization.
+            If you used Sign in with Apple, complete Apple reauthorization when
+            prompted so AJOracle can revoke its authorization. This does not
+            delete your Apple Account.
           </li>
         </ol>
         <p>
